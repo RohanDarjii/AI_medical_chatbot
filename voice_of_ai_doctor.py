@@ -1,5 +1,5 @@
 import os
-from anyio import Path
+from pathlib import Path
 from deepgram import DeepgramClient
 from dotenv import load_dotenv
 

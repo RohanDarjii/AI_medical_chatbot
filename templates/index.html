@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Medical Chatbot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">AI skin consultation</p>
+          <h1>Talk to the doctor view.</h1>
+          <p class="lead">
+            Upload a skin image, describe what you are noticing, and get a concise response from the assistant with optional audio playback.
+          </p>
+        </div>
+        <div class="hero-panel">
+          <div class="panel-card">
+            <form id="consultForm" class="consult-form">
+              <label class="field">
+                <span>What are you noticing?</span>
+                <textarea name="patient_text" id="patientText" rows="5" placeholder="Type your symptoms or use the microphone below."></textarea>
+              </label>
+
+              <div class="mic-panel">
+                <div class="mic-panel-head">
+                  <span>Microphone</span>
+                  <button type="button" id="micToggle" class="mic-button">Start recording</button>
+                </div>
+                <p id="micStatus" class="subtle">Record your symptoms and send them as speech-to-text.</p>
+                <audio id="micPlayback" controls class="hidden"></audio>
+              </div>
+
+              <label class="field upload-field" id="dropZone">
+                <span>Skin image</span>
+                <input type="file" name="image" id="imageInput" accept="image/*" />
+                <div class="upload-copy">
+                  <strong>Drop an image here</strong>
+                  <p>or click to browse PNG, JPG, JPEG, WEBP, or GIF.</p>
+                </div>
+                <div id="previewWrap" class="preview-wrap hidden">
+                  <img id="previewImage" alt="Selected upload preview" />
+                </div>
+              </label>
+
+              <button type="submit" id="submitButton">Get doctor response</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="result-grid">
+        <article class="result-card status-card">
+          <p class="card-label">Status</p>
+          <p id="statusText">Ready for a consult.</p>
+        </article>
+
+        <article class="result-card response-card">
+          <p class="card-label">Doctor response</p>
+          <p id="responseText" class="response-text">Your result will appear here.</p>
+        </article>
+
+        <article class="result-card audio-card">
+          <p class="card-label">Audio</p>
+          <audio id="audioPlayer" controls class="hidden"></audio>
+          <p id="audioFallback" class="subtle">Audio will appear here when generated.</p>
+        </article>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>

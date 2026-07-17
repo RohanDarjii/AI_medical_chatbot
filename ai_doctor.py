@@ -1,6 +1,6 @@
 from io import BytesIO
 import os
-from tkinter import Image
+from PIL import Image
 from groq import Groq
 from dotenv import load_dotenv
 import base64
